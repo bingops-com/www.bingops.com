@@ -596,3 +596,17 @@ body { margin: 0; background: var(--page); color: var(--ink); }
 .portfolio .tag-list li.technology-tag { --tag-surface: var(--surface); color: var(--technology-light, var(--muted)); background: color-mix(in srgb, var(--technology-brand, #59636f) 10%, var(--tag-surface)); border: 1px solid color-mix(in srgb, var(--technology-brand, #59636f) 35%, var(--tag-surface)); }
 :root[data-theme='dark'] .portfolio .tag-list li.technology-tag, .portfolio .experience-section .tag-list li.technology-tag { color: var(--technology-dark, var(--career-muted)); background: color-mix(in srgb, var(--technology-brand, #59636f) 14%, var(--tag-surface)); }
 .portfolio .experience-section .tag-list li.technology-tag { --tag-surface: var(--career-bg); }
+
+/* Professional certifications use the same restrained palette as the portfolio. */
+.certifications-grid { display: grid; gap: 20px; }
+.certification-card { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 48px); padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; background: var(--surface); }
+.certification-preview { display: block; min-width: 0; overflow: hidden; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
+.certification-preview img { display: block; width: 100%; height: auto; }
+.certification-content { min-width: 0; }
+.certification-award { display: flex; align-items: center; gap: 8px; color: var(--blue); font-size: .82rem; font-weight: 650; }
+.certification-award svg { width: 20px; height: 20px; }
+.certification-content h3 { margin-top: 10px; font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.certification-period { margin-top: 9px !important; color: var(--muted); font-size: .83rem; }
+.certification-description { margin-top: 12px !important; color: var(--muted); font-size: .92rem; }
+.certification-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; gap: 8px; color: var(--blue) !important; }
+@media (max-width: 620px) { .certification-card { grid-template-columns: minmax(0, 1fr); gap: 18px; } .certification-preview { max-width: 260px; } }

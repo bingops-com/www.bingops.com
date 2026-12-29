@@ -355,3 +355,21 @@ test("scroll reveals career periods and important sections progressively", async
     await expect(target).toHaveCSS("transition-duration", "0s");
   }
 });
+
+test("CKA certification and selected article are present", async ({ page }) => {
+  await page.goto("/");
+  const certification = page.locator("#certifications");
+  await certification.scrollIntoViewIfNeeded();
+  await expect(certification.getByRole("heading", { name: "Certified Kubernetes Administrator (CKA)" })).toBeVisible();
+  await expect(certification).toContainText("December 2026 – December 2028");
+  await expect(certification.getByRole("img")).toHaveAttribute("src", "/certifications/cka-certificate.webp");
+  await expect(certification.getByRole("link", { name: "View certificate", exact: true })).toHaveAttribute("href", /certificate\.pdf$/);
+  const articles = page.locator("#articles");
+  await articles.scrollIntoViewIfNeeded();
+  await expect(articles.locator(".article-card")).toHaveCount(3);
+  await expect(articles.getByRole("link", { name: /How to Prepare for the CKA/ })).toHaveAttribute("href", "https://blog.bingops.com/blog/cka-preparation-guide/");
+  await expect(articles.getByRole("link", { name: /eval vulnerability/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Passer en français" }).click();
+  await expect(certification).toContainText("Décembre 2026 – Décembre 2028");
+  await expect(articles.getByRole("link", { name: /Comment préparer la CKA/ })).toHaveCount(1);
+});

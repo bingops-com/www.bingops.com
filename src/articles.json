@@ -12,9 +12,9 @@
     "topic": "Security"
   },
   {
-    "title": "Understanding an eval vulnerability in Node.js",
-    "content": "A Root-Me challenge exploring code execution and file access.",
-    "link": "https://blog.bingops.com/blog/node-eval/",
-    "topic": "Write-up"
+    "title": "How to Prepare for the CKA: A Practical Guide",
+    "content": "Practical preparation resources, documentation tips and exam-day advice.",
+    "link": "https://blog.bingops.com/blog/cka-preparation-guide/",
+    "topic": "Kubernetes"
   }
 ]
