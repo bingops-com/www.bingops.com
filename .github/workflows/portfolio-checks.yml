@@ -15,7 +15,8 @@ permissions:
 
 jobs:
   build-and-browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.56 does not support Ubuntu 26.04's browser dependencies.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
