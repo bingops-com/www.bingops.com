@@ -474,9 +474,9 @@ body { margin: 0; background: var(--page); color: var(--ink); }
 .hero-employment > div:last-child { border-left: 3px solid var(--blue); padding-left: 14px; }
 .portrait-frame { border-color: var(--blue); box-shadow: none; }
 .section-context { color: var(--blue); font-weight: 600; }
-.project-card { --project-color: var(--blue); --project-wash: var(--blue-wash); border-top: 4px solid var(--project-color); }
+.project-card { --project-color: var(--blue); --project-wash: var(--blue-wash); border-top: 1px solid var(--line); }
 .project-portal { --project-color: var(--teal); --project-wash: var(--teal-wash); }
-.project-security { --project-color: var(--violet); --project-wash: var(--violet-wash); background: var(--surface); border-top-color: var(--violet); }
+.project-security { --project-color: var(--violet); --project-wash: var(--violet-wash); background: var(--surface); }
 .project-card .project-category { display: inline-flex; align-items: center; gap: 8px; color: var(--project-color); font-weight: 650; }
 .project-card .project-category::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .project-card .project-actions > .text-link { color: var(--project-color); background: var(--project-wash); padding: 10px 14px; border-radius: 5px; }
@@ -599,7 +599,7 @@ body { margin: 0; background: var(--page); color: var(--ink); }
 
 /* Professional certifications use the same restrained palette as the portfolio. */
 .certifications-grid { display: grid; gap: 20px; }
-.certification-card { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 48px); padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; background: var(--surface); }
+.certification-card { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 48px); padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .certification-preview { display: block; min-width: 0; overflow: hidden; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
 .certification-preview img { display: block; width: 100%; height: auto; }
 .certification-content { min-width: 0; }
