@@ -373,3 +373,27 @@ test("CKA certification and selected article are present", async ({ page }) => {
   await expect(certification).toContainText("Décembre 2026 – Décembre 2028");
   await expect(articles.getByRole("link", { name: /Comment préparer la CKA/ })).toHaveCount(1);
 });
+
+test("project and certification cards use subtle neutral top borders", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator(".project-card, .certification-card");
+  await expect(cards.first()).toBeAttached();
+  const verifyBorders = async () => {
+    const values = await cards.evaluateAll((elements) => {
+      const sample = document.createElement("span");
+      sample.style.borderTop = "1px solid var(--line)";
+      document.body.appendChild(sample);
+      const neutral = getComputedStyle(sample).borderTopColor;
+      sample.remove();
+      return elements.map((card) => {
+        const style = getComputedStyle(card);
+        return { width: style.borderTopWidth, neutral: style.borderTopColor === neutral };
+      });
+    });
+    expect(values.length).toBeGreaterThan(1);
+    expect(values.every((value) => value.width === "1px" && value.neutral)).toBe(true);
+  };
+  await verifyBorders();
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await verifyBorders();
+});
