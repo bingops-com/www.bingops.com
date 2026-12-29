@@ -8,7 +8,7 @@ import ProjectShowcase from "./components/portfolio/ProjectShowcase";
 import LinkedInContact from "./components/portfolio/LinkedInContact";
 import {
   FiArrowUpRight,
-  FiLayers, FiGitBranch, FiActivity, FiShield, FiCode,
+  FiLayers, FiGitBranch, FiActivity, FiShield, FiCode, FiAward,
 } from "react-icons/fi";
 import "./portfolio.css";
 
@@ -47,6 +47,28 @@ function App() {
           </div>
         </section>
 
+        <section id="certifications" className="certifications-section page-width section-space" aria-labelledby="certifications-title">
+          <div className="section-heading" data-reveal>
+            <div><p className="section-context">{t('Professional credentials')}</p><h2 id="certifications-title">{t('Certifications')}</h2></div>
+          </div>
+          <div className="certifications-grid">
+            {profile.certifications.map((cert) => (
+              <article className="certification-card" key={cert.title} data-reveal>
+                <a className="certification-preview" href={cert.certificate} target="_blank" rel="noreferrer" aria-label={t('View CKA certificate')}>
+                  <img src={cert.image} alt={t('Certified Kubernetes Administrator certificate')} loading="lazy" width="1800" height="1392" />
+                </a>
+                <div className="certification-content">
+                  <p className="certification-award"><FiAward aria-hidden="true" /> {cert.issuer}</p>
+                  <h3>{cert.title}</h3>
+                  <p className="certification-period">{cert.period}</p>
+                  <p className="certification-description">{cert.description}</p>
+                  <a className="text-link certification-link" href={cert.certificate} target="_blank" rel="noreferrer">{t('View certificate')} <FiArrowUpRight aria-hidden="true" /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="articles" className="articles-section page-width section-space" aria-labelledby="articles-title">
           <div className="section-heading" data-reveal><div><p className="section-context">{t('Field notes')}</p><h2 id="articles-title">{t('Things I’ve learned.')}</h2></div><a className="text-link" href={profile.blog} target="_blank" rel="noreferrer">{t("Visit the blog")} <FiArrowUpRight aria-hidden="true" /></a></div>
           <div className="article-grid">{articles.map((article) => (
@@ -63,7 +85,7 @@ function App() {
           </div>
         </section>
       </main>
-      <div className="footer-navigation page-width"><nav aria-label={t('Page sections')}><a href="#experience">{t('Experience')}</a><a href="#projects">{t('Projects')}</a><a href="#stacks">{t('Skills')}</a><a href="#contact">{t('Contact')}</a></nav><a className="text-link" href="#top">{t('Back to top ↑')}</a></div>
+      <div className="footer-navigation page-width"><nav aria-label={t('Page sections')}><a href="#experience">{t('Experience')}</a><a href="#projects">{t('Projects')}</a><a href="#stacks">{t('Skills')}</a><a href="#certifications">{t('Certifications')}</a><a href="#contact">{t('Contact')}</a></nav><a className="text-link" href="#top">{t('Back to top ↑')}</a></div>
       <footer className="portfolio-footer page-width">
         <a className="brand" href="#top" aria-label={t('BingOps, back to top')}>bing<span>ops</span><span className="brand-dot">.</span></a>
         <p className="footer-signature"><span>© {new Date().getFullYear()} {profile.name}</span></p>

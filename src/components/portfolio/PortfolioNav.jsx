@@ -2,7 +2,7 @@ import { useLanguage } from "../../LanguageContext";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 
-const links = [["#experience", "Experience"], ["#projects", "Projects"], ["#stacks", "Skills"], ["#articles", "Articles"]];
+const links = [["#experience", "Experience"], ["#projects", "Projects"], ["#stacks", "Skills"], ["#certifications", "Certifications"], ["#articles", "Articles"]];
 
 function readTheme() {
   try {
